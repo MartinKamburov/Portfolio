@@ -80,7 +80,7 @@ const experience = [
     location: 'Toronto, ON',
     current: true,
     points: [
-      'Built a multimodal Gemini API pipeline with Pydantic schema validation to parse unstructured PDF reports and normalize investment data into bronze layer downstream schemas, expanding European fund coverage and driving a 15% subscriber increase.',
+      'Built a multimodal ETL Gemini API pipeline with Pydantic schema validation to parse unstructured PDF reports and normalize investment data into bronze layer downstream schemas, expanding European fund coverage and driving a 15% subscriber increase.',
       'Building an autonomous research agent in TypeScript with LangGraph and LangChain that locates evergreen fund factsheets on the open web and stores them in a quarantined S3 bucket, producing an auditable research report for every run.',
       "Designed the agent's sandboxed execution harness, isolating runs in microVMs dispatched across K3s clusters, with prompt-injection defenses for processing untrusted web content.",
       'Engineered a silver-layer ETL pipeline in TypeScript, transforming raw SEC EDGAR filings for 500+ evergreen funds from the MongoDB bronze layer into normalized MySQL warehouse schemas, extracting key performance metrics like returns and NAV per share that feed the production gold layer serving 2,000+ active subscribers.',
