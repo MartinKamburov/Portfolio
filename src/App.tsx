@@ -15,14 +15,12 @@ import {
   ShieldCheck,
   Bot,
   Search,
-  Layers,
   Database,
   Network,
   Table,
   Globe,
-  Webhook,
+  Wrench,
   Boxes,
-  CircleCheck,
 } from 'lucide-react';
 
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons';
@@ -32,48 +30,44 @@ type Skill = { name: string; logo?: string; icon?: LucideIcon };
 
 const skillGroups: { title: string; icon: LucideIcon; skills: Skill[] }[] = [
   {
-    title: 'Data Engineering & Cloud',
-    icon: Workflow,
-    skills: [
-      { name: 'Snowflake', logo: `${SIMPLE_ICONS}/snowflake` },
-      { name: 'AWS (S3)', logo: `${DEVICON}/amazonwebservices/amazonwebservices-original-wordmark.svg` },
-      { name: 'Apache Kafka', logo: `${DEVICON}/apachekafka/apachekafka-original.svg` },
-      { name: 'Apache Airflow', logo: `${DEVICON}/apacheairflow/apacheairflow-original.svg` },
-      { name: 'dbt', icon: Workflow },
-      { name: 'JIRA', logo: `${DEVICON}/jira/jira-original.svg` },
-      { name: 'Hybrid Search', icon: Search },
-      { name: 'RAG', icon: BrainCircuit },
-      { name: 'Claude', logo: `${SIMPLE_ICONS}/claude` },
-    ],
-  },
-  {
     title: 'Databases & Storage',
     icon: Database,
     skills: [
-      { name: 'MongoDB', logo: `${DEVICON}/mongodb/mongodb-original.svg` },
       { name: 'MySQL', logo: `${DEVICON}/mysql/mysql-original.svg` },
       { name: 'PostgreSQL', logo: `${DEVICON}/postgresql/postgresql-original.svg` },
-      { name: 'Delta Lake / Iceberg', icon: Layers },
+      { name: 'MongoDB', logo: `${DEVICON}/mongodb/mongodb-original.svg` },
       { name: 'Pinecone', icon: Boxes },
       { name: 'Vector Databases', icon: Network },
     ],
   },
   {
     title: 'Languages & Tools',
-    icon: Bot,
+    icon: Wrench,
     skills: [
       { name: 'Python', logo: `${DEVICON}/python/python-original.svg` },
       { name: 'TypeScript', logo: `${DEVICON}/typescript/typescript-original.svg` },
-      { name: 'Java', logo: `${DEVICON}/java/java-original.svg` },
       { name: 'SQL', icon: Table },
-      { name: 'C', logo: `${DEVICON}/c/c-original.svg` },
-      { name: 'PySpark', logo: `${DEVICON}/apachespark/apachespark-original.svg` },
       { name: 'Pydantic', logo: `${SIMPLE_ICONS}/pydantic` },
       { name: 'Docker', logo: `${DEVICON}/docker/docker-original.svg` },
       { name: 'Git', logo: `${DEVICON}/git/git-original.svg` },
       { name: 'Bash/Shell', logo: `${DEVICON}/bash/bash-original.svg` },
       { name: 'REST APIs', icon: Globe },
-      { name: 'Webhooks', icon: Webhook },
+      { name: 'AWS S3', logo: `${DEVICON}/amazonwebservices/amazonwebservices-original-wordmark.svg` },
+      { name: 'Selenium', logo: `${DEVICON}/selenium/selenium-original.svg` },
+      { name: 'OpenCV', logo: `${DEVICON}/opencv/opencv-original.svg` },
+    ],
+  },
+  {
+    title: 'AI & LLM Engineering',
+    icon: BrainCircuit,
+    skills: [
+      { name: 'LangGraph', logo: `${SIMPLE_ICONS}/langgraph`, icon: Network },
+      { name: 'LangChain', logo: `${SIMPLE_ICONS}/langchain`, icon: Workflow },
+      { name: 'Gemini API', logo: `${SIMPLE_ICONS}/googlegemini` },
+      { name: 'Claude API', logo: `${SIMPLE_ICONS}/claude` },
+      { name: 'OpenAI API', logo: 'https://unpkg.com/@lobehub/icons-static-svg@latest/icons/openai.svg', icon: BrainCircuit },
+      { name: 'RAG', icon: BrainCircuit },
+      { name: 'Hybrid Search', icon: Search },
     ],
   },
 ];
@@ -81,18 +75,18 @@ const skillGroups: { title: string; icon: LucideIcon; skills: Skill[] }[] = [
 const experience = [
   {
     company: 'SecondaryLink',
-    role: 'Data Engineer (Data Systems)',
+    role: 'Data Engineer',
     period: 'Mar 2026 – Present',
     location: 'Toronto, ON',
     current: true,
     points: [
-      'Architected an event-driven ingestion pipeline using webhooks to capture newly filed Annual accounts from the Luxembourg Business Registry in real time, landing raw files in S3 for instant downstream processing.',
-      'Built a multimodal AI-powered pipeline with Pydantic schema validation to parse unstructured PDF reports into standard schemas, expanding fund coverage and driving a 20% subscriber increase.',
-      'Optimized a Python bronze-layer pipeline scraping SEC EDGAR filings for 400+ evergreen funds ($1T+ AUM) into MongoDB, hardened with retry logic and schema validation.',
-      'Engineered a TypeScript ETL pipeline transforming raw MongoDB filings into normalized MySQL silver schemas and a MongoDB gold layer, extracting returns, NAV per share and other metrics for 2,000+ active subscribers.',
-      'Designed an automated data quality and observability layer with quarter-over-quarter anomaly detection and outlier flagging, blocking corrupted metrics from reaching production.',
+      'Built a multimodal Gemini API pipeline with Pydantic schema validation to parse unstructured PDF reports and normalize investment data into bronze layer downstream schemas, expanding European fund coverage and driving a 15% subscriber increase.',
+      'Building an autonomous research agent in TypeScript with LangGraph and LangChain that locates evergreen fund factsheets on the open web and stores them in a quarantined S3 bucket, producing an auditable research report for every run.',
+      "Designed the agent's sandboxed execution harness, isolating runs in microVMs dispatched across K3s clusters, with prompt-injection defenses for processing untrusted web content.",
+      'Engineered a silver-layer ETL pipeline in TypeScript, transforming raw SEC EDGAR filings for 500+ evergreen funds from the MongoDB bronze layer into normalized MySQL warehouse schemas, extracting key performance metrics like returns and NAV per share that feed the production gold layer serving 2,000+ active subscribers.',
+      'Designed an automated data quality and observability layer featuring quarter-over-quarter anomaly detection and outlier flagging, blocking corrupted performance metrics from reaching production.',
     ],
-    tags: ['Python', 'TypeScript', 'AWS S3', 'Webhooks', 'MongoDB', 'MySQL', 'Pydantic', 'Multimodal AI'],
+    tags: ['TypeScript', 'Python', 'Gemini API', 'Pydantic', 'LangGraph', 'LangChain', 'AWS S3', 'K3s', 'MongoDB', 'MySQL'],
   },
   {
     company: 'Taxi Media Solutions',
@@ -100,20 +94,20 @@ const experience = [
     period: 'Nov 2025 – Feb 2026',
     location: 'Vaughan, ON',
     points: [
-      'Architected an automated batch ETL pipeline orchestrated via cron on a self-hosted server, ingesting 1,000+ monthly Bambora (First Data) payment gateway subscription transactions.',
-      'Developed a TypeScript transformation layer to parse raw payment payloads and load normalized, structured billing records into MySQL.',
+      'Built an automated batch ingestion pipeline orchestrated with cron on a self-hosted server, ingesting 1,000+ monthly subscription transactions from the Bambora (First Data) payment gateway.',
+      'Developed a TypeScript transformation layer to parse raw payment payloads and load normalized billing records into a MySQL warehouse, giving staff a single source of truth for subscription and billing lookups.',
     ],
-    tags: ['TypeScript', 'MySQL', 'Cron', 'Batch ETL'],
+    tags: ['TypeScript', 'MySQL', 'Cron', 'Batch Ingestion'],
   },
   {
     company: 'Royal LePage Signature Realty',
-    role: 'Software Engineer Intern',
+    role: 'Freelance Software Developer',
     period: 'Sep 2024 – Oct 2025',
     location: 'Toronto, ON',
     points: [
-      'Engineered a Python/Selenium ETL pipeline to scrape 10,000+ real estate listings, using rotating proxies to get past bot detection and keep extraction highly available.',
-      'Built a custom Streamlit dashboard to visualize listing data and fully automate Facebook Marketplace postings.',
-      'Generated over $50,000 in direct revenue and facilitated 5+ property sales by accelerating listing velocity and market exposure.',
+      'Engineered a Python/Selenium ETL pipeline to scrape 10,000+ real estate listings, using proxy rotation and retry logic to keep extraction reliable at scale.',
+      'Built a Streamlit dashboard to visualize listing data and fully automated Facebook Marketplace postings.',
+      'Generated over $50,000 in direct revenue and facilitated 5+ property sales by accelerating listing velocity and increasing market exposure through automated high-volume posting.',
     ],
     tags: ['Python', 'Selenium', 'Streamlit', 'Web Scraping'],
   },
@@ -123,9 +117,8 @@ const experience = [
     period: 'Dec 2021 – Feb 2026',
     location: 'Richmond Hill, ON',
     points: [
-      'Developed a custom Python/OpenCV library and unit-test suite to standardize the Computer Vision curriculum, reducing setup time by 60%.',
-      'Led the technical design of 3 new Computer Vision courses, contributing to a 15% increase in student enrollment.',
-      'Mentored students on capstone IoT projects integrating Google Cloud APIs and Raspberry Pi hardware, such as voice-activated assistants.',
+      'Developed a custom Python/OpenCV library and unit-test suite to standardize the computer vision curriculum, reducing setup time by 60% for students and instructors.',
+      'Mentored students through capstone IoT projects, integrating Google Cloud APIs and Raspberry Pi hardware to build voice-activated assistants.',
     ],
     tags: ['Python', 'OpenCV', 'Google Cloud', 'Raspberry Pi'],
   },
@@ -142,6 +135,27 @@ const stats = [
   { value: '2,000+', label: 'active subscribers served' },
   // { value: '$', label: 'AUM across 400+ funds' },
   { value: '$50K+', label: 'revenue from automation' },
+];
+
+const heroBadges = [
+  { icon: BrainCircuit, label: 'LLMs · RAG · Agents', position: '-top-4 -right-4 sm:-right-10', delay: '0s' },
+  { icon: Workflow, label: 'ETL · Data Pipelines', position: 'top-[38%] -left-8 sm:-left-16', delay: '-1s' },
+  { icon: Database, label: 'SQL · Data Warehousing', position: 'bottom-14 -right-6 sm:-right-16', delay: '-2s' },
+  { icon: ShieldCheck, label: 'Data Quality', position: '-bottom-4 -left-2 sm:-left-6', delay: '-1.5s' },
+];
+
+const workAreas = [
+  { icon: Workflow, title: 'Medallion ETL Pipelines' },
+  { icon: BrainCircuit, title: 'LLM Data Extraction' },
+  { icon: ShieldCheck, title: 'Data Quality & Observability' },
+  { icon: Bot, title: 'AI Agents' },
+];
+
+const impact = [
+  { value: '500+', label: 'evergreen funds processed' },
+  { value: '10K+', label: 'real estate listings scraped' },
+  { value: '1,000+', label: 'transactions ingested monthly' },
+  { value: '15%', label: 'subscriber growth driven' },
 ];
 
 function App() {
@@ -316,9 +330,15 @@ function App() {
                 alt="Martin Kamburov"
                 className="relative w-64 h-72 sm:w-72 sm:h-80 rounded-[2rem] object-cover border border-white/10"
               />
-              <div className="absolute -top-4 -right-4 sm:-right-8 px-3 py-1.5 rounded-xl bg-dark/80 backdrop-blur-md border border-white/10 text-xs font-medium text-sky-300 shadow-xl animate-float">
-                <span className="inline-flex items-center gap-1.5"><BrainCircuit size={14} /> LLMs · RAG</span>
-              </div>
+              {heroBadges.map(({ icon: Icon, label, position, delay }) => (
+                <div
+                  key={label}
+                  className={`absolute ${position} px-3 py-1.5 rounded-xl bg-dark/80 backdrop-blur-md border border-white/10 text-xs font-medium text-sky-300 shadow-xl whitespace-nowrap animate-float`}
+                  style={{ animationDelay: delay }}
+                >
+                  <span className="inline-flex items-center gap-1.5"><Icon size={14} /> {label}</span>
+                </div>
+              ))}
             </div>
 
             {/* <PipelineCard /> */}
@@ -376,6 +396,59 @@ function App() {
                 </div>
               ))}
             </div> */}
+
+            <div className="space-y-6 lg:pt-10">
+              {/* Currently */}
+              <div className="relative overflow-hidden p-6 md:p-7 rounded-2xl bg-dark text-white shadow-xl shadow-blue-950/20">
+                <div className="absolute -top-16 -right-16 w-48 h-48 bg-blue-600/30 rounded-full blur-3xl pointer-events-none"></div>
+                <div className="relative">
+                  <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">
+                    <span className="relative flex h-2 w-2">
+                      <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+                    </span>
+                    Currently
+                  </p>
+                  <p className="mt-3 text-lg font-bold">Data Engineer at SecondaryLink</p>
+                  <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+                    Building an autonomous research agent with LangGraph that finds fund factsheets on the open web, running in sandboxed microVMs across K3s clusters.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {['TypeScript', 'LangGraph', 'AWS S3', 'K3s'].map((tag) => (
+                      <span key={tag} className="px-2.5 py-1 bg-white/10 text-sky-200 text-xs font-medium rounded-full border border-white/10">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* What I work on */}
+              <div className="p-6 md:p-7 rounded-2xl bg-slate-50 border border-slate-100">
+                <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">What I work on</h3>
+                <ul className="space-y-4">
+                  {workAreas.map(({ icon: Icon, title }) => (
+                    <li key={title} className="flex items-center gap-4">
+                      <div className="shrink-0 h-10 w-10 inline-flex items-center justify-center rounded-xl bg-primary text-white shadow-lg shadow-blue-600/25">
+                        <Icon size={20} />
+                      </div>
+                      <p className="font-semibold text-slate-900">{title}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Impact */}
+              <dl className="grid grid-cols-2 gap-4">
+                {impact.map(({ value, label }) => (
+                  <div key={label} className="p-5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                    <dt className="sr-only">{label}</dt>
+                    <dd className="text-2xl md:text-3xl font-bold text-primary tracking-tight">{value}</dd>
+                    <dd className="mt-1 text-sm text-slate-500 leading-snug">{label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
           </div>
         </div>
